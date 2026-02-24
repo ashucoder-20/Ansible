@@ -1,0 +1,13 @@
+---
+- hosts: all
+  become: true
+  vars:
+    user: Sunny
+
+  tasks:
+    - name: Create user using variable
+      user:
+        name: "{{ user }}"
+        state: present
+
+

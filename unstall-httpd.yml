@@ -1,0 +1,13 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: Install httpd
+      yum:
+        name: httpd
+        state: removed
+
+    - name: Start httpd service
+      service:
+        name: httpd
+        state: stopped

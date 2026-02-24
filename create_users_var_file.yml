@@ -1,0 +1,12 @@
+---
+- hosts: all
+  become: true
+  vars_files:
+    - users.yml
+
+  tasks:
+    - name: Create users from vars file
+      user:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ users }}"

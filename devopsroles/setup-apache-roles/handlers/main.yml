@@ -1,0 +1,15 @@
+---
+- name: Install apache on RedHat
+  yum:
+    name: "{{ rh_pkg }}"
+    state: installed
+  when: ansible_os_family == "RedHat"
+  notify: start redhat apache service
+
+- name: Install apache on Debian
+  apt:
+    name: "{{ db_pkg }}"
+    state: present
+  when: ansible_os_family == "Debian"
+  notify: start debian apache service
+# handlers file for setup-apache-roles

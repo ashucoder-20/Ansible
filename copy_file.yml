@@ -1,0 +1,12 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: Copy file
+      copy:
+        src: /home/ansadmin/index.html
+        dest: /home/ansadmin
+        mode: 0600
+        owner: ashu
+
+

@@ -1,0 +1,8 @@
+---
+- hosts: webserver
+  become: true
+  tasks:
+    - name: Install packages
+      yum:
+        name: git
+        state: installed
